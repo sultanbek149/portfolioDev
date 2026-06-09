@@ -44,16 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     a.addEventListener("click", () => toggleMenu(false))
   );
 
-  /* language pill (decorative cycle) */
-  const lang = document.querySelector(".lang");
-  if (lang) {
-    const langs = ["EN", "ES", "FR"];
-    let li = 0;
-    lang.addEventListener("click", () => {
-      li = (li + 1) % langs.length;
-      lang.textContent = langs[li];
-    });
-  }
+  /* language switcher lives in i18n.js (runs before this script) */
 
   /* counter formatting helpers */
   const decimalsOf = (s) => (s.split(".")[1] || "").length;

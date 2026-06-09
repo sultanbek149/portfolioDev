@@ -145,15 +145,53 @@ img { max-width: 100%; display: block; }
 .nav__links a:hover { opacity: 1; background: rgba(16,15,13,0.06); }
 
 .nav__actions { display: flex; align-items: center; gap: 0.6rem; }
-.lang {
+
+/* ---------- language switcher ---------- */
+.lang { position: relative; }
+.lang__btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
   font-family: var(--body); font-weight: 700; font-size: 0.85rem;
   background: rgba(16,15,13,0.06);
   color: var(--ink);
   border: none; cursor: pointer;
-  width: 42px; height: 42px; border-radius: 50%;
-  transition: background 0.2s, transform 0.3s var(--ease);
+  height: 42px; padding: 0 0.9rem; border-radius: 100px;
+  transition: background 0.2s, color 0.2s;
 }
-.lang:hover { background: var(--ink); color: var(--cream); transform: rotate(8deg); }
+.lang__btn:hover { background: var(--ink); color: var(--cream); }
+.lang__current { letter-spacing: 0.02em; }
+.lang__chev { width: 13px; height: 13px; transition: transform 0.3s var(--ease); }
+.lang.is-open .lang__chev { transform: rotate(180deg); }
+
+.lang__menu {
+  position: absolute; top: calc(100% + 0.55rem); right: 0;
+  min-width: 178px;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.4rem;
+  box-shadow: 0 20px 54px -20px rgba(16,15,13,0.5);
+  display: grid; gap: 0.12rem;
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), visibility 0.22s;
+  z-index: 120;
+}
+.lang.is-open .lang__menu { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.lang__menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%;
+  font-family: var(--body); font-weight: 600; font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent; border: none; cursor: pointer;
+  padding: 0.62rem 0.8rem; border-radius: 12px;
+  text-align: left;
+  transition: background 0.18s, color 0.18s;
+}
+.lang__menu button:hover { background: rgba(16,15,13,0.06); }
+.lang__code { font-size: 0.72rem; font-weight: 700; opacity: 0.45; letter-spacing: 0.06em; }
+.lang__menu button[aria-current="true"] { background: var(--accent); color: #fff; }
+.lang__menu button[aria-current="true"] .lang__code { opacity: 0.85; }
 
 .burger { display: none; }
 
